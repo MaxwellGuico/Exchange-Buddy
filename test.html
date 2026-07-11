@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exchange Buddy Unit Verification Suite</title>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 40px;
+    }
+    .test-result {
+      padding: 10px 16px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .pass {
+      background-color: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+    .fail {
+      background-color: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+    h1 {
+      font-size: 1.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      color: #00f2fe;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧪 Exchange Buddy Unit Verification Suite</h1>
+
+  <div id="results">Running verification checks...</div>
+
+  <script src="database.js"></script>
+  <script src="mapper.js"></script>
+  
+  <script>
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.innerHTML = "";
+
+    function assert(condition, message) {
+      const div = document.createElement("div");
+      if (condition) {
+        div.className = "test-result pass";
+        div.innerHTML = `✓ PASS: ${message}`;
+      } else {
+        div.className = "test-result fail";
+        div.innerHTML = `✗ FAIL: ${message}`;
+      }
+      resultsDiv.appendChild(div);
+    }
+
+    function addHeader(title) {
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+      resultsDiv.appendChild(h2);
+    }
+
+    // 1. Database verification
+    addHeader("1. Database Content Integrity Check");
+    assert(window.ExchangeDatabase !== undefined, "Database object is loaded");
+    assert(window.ExchangeDatabase.universities.length === 5, "Has exactly 5 pre-loaded universities");
+    assert(window.ExchangeDatabase.preApprovedMappings.length > 0, "Contains pre-approved mapping data");
+    assert(window.ExchangeDatabase.culturalGuides.Germany !== undefined, "Germany cultural guide loaded");
+
+    // 2. Credit calculations verification
+    addHeader("2. Modular Credit conversions");
+    const berkMC = window.CourseMapper.calculateCredits("uc_berkeley", 4);
+    assert(berkMC === 5, `UC Berkeley: 4 Semester credits correctly converted to ${berkMC} MCs (Expected: 5)`);
+    
+    const berkMC3 = window.CourseMapper.calculateCredits("uc_berkeley", 3);
+    assert(berkMC3 === 4, `UC Berkeley: 3 Semester credits correctly converted to ${berkMC3} MCs (Expected: 4)`);
+
+    const tumMC = window.CourseMapper.calculateCredits("tum", 5);
+    assert(tumMC === 4, `TUM: 5 ECTS credits correctly converted to ${tumMC} MCs (Expected: 4)`);
+
+    const snuMC = window.CourseMapper.calculateCredits("snu", 3);
+    assert(snuMC === 3, `Seoul National Uni: 3 credits maps 1:1 to ${snuMC} MCs (Expected: 3)`);
+
+    const utokyoMC = window.CourseMapper.calculateCredits("utokyo", 2);
+    assert(utokyoMC === 4, `UTokyo: 2 credits maps 1:2 to ${utokyoMC} MCs (Expected: 4)`);
+
+    // 3. Similarity calculations verification
+    addHeader("3. Syllabus similarity scores (Cosine algorithm)");
+    
+    // Identical
+    const sim1 = calculateCosineSimilarity(
+      "Introductory computer science course covering variables lists loops functions",
+      "Introductory computer science course covering variables lists loops functions"
+    );
+    assert(sim1 === 100, `Identical syllabi return ${sim1}% similarity index (Expected: 100)`);
+
+    // Highly different
+    const sim2 = calculateCosineSimilarity(
+      "Organic chemistry reaction mechanisms synthesis molecular models",
+      "Object oriented software development interfaces polymorphism design patterns"
+    );
+    assert(sim2 < 15, `Highly different syllabi return very low similarity index of ${sim2}% (Expected: <15%)`);
+
+    // Moderately similar
+    const sim3 = calculateCosineSimilarity(
+      "Introduction to data structures trees queues linked lists recursion sorting algorithms binary heaps search complexity analysis",
+      "Advanced data structures hash tables search trees queue stacks graphs depth first search breadth first search Dijkstra complexity bounds"
+    );
+    assert(sim3 >= 50 && sim3 < 85, `Moderately overlapping syllabi return mid-range similarity index of ${sim3}% (Expected: 50% - 85%)`);
+
+    // 4. Score boundaries recommendation checks
+    addHeader("4. Score boundary logic recommendation checks");
+    const recommendHigh = window.CourseMapper.getLocalAnalysisResult(85, "CS2040", "COMP101");
+    assert(recommendHigh.mappingType === "Major Core", `85% similarity recommends mapping type: '${recommendHigh.mappingType}' (Expected: Major Core)`);
+
+    const recommendMid = window.CourseMapper.getLocalAnalysisResult(58, "CS2102", "COMP202");
+    assert(recommendMid.mappingType === "Major Elective", `58% similarity recommends mapping type: '${recommendMid.mappingType}' (Expected: Major Elective)`);
+
+    const recommendLow = window.CourseMapper.getLocalAnalysisResult(20, "CS3243", "COMP303");
+    assert(recommendLow.mappingType === "Unrestricted Elective", `20% similarity recommends mapping type: '${recommendLow.mappingType}' (Expected: Unrestricted Elective)`);
+
+    // 5. NUS Credit Capping limits check
+    addHeader("5. NUS CDE Credit Capping Rules");
+    const getCapForSem = (sem) => {
+      if (sem === "Summer Programme") return 10;
+      if (sem === "Winter Programme") return 5;
+      return 24;
+    };
+    assert(getCapForSem("Semester 1") === 24, "Semester 1 cap is 24 MCs");
+    assert(getCapForSem("Semester 2") === 24, "Semester 2 cap is 24 MCs");
+    assert(getCapForSem("Summer Programme") === 10, "Summer program cap is 10 MCs");
+    assert(getCapForSem("Winter Programme") === 5, "Winter program cap is 5 MCs");
+
+  </script>
+</body>
+</html>

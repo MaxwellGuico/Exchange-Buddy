@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exchange Buddy - Agentic AI NUS Exchange Planner</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- Front Landing Setup Page -->
+  <div id="landing-page" class="landing-overlay active">
+    <div class="landing-box card">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <div class="logo-icon" style="margin: 0 auto 12px; width: 52px; height: 52px; font-size: 1.5rem; border-radius: 12px; font-weight: 700; color: #0b0f19;">E</div>
+        <h1 style="font-size: 1.8rem; font-weight: 800; background: linear-gradient(to right, #ffffff, var(--accent-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;">Exchange Buddy</h1>
+        <p class="text-secondary" style="font-size: 0.9rem;">NUS Pre-Departure & Course Mapping Planner</p>
+      </div>
+
+      <form id="landing-form">
+        <div class="form-group">
+          <label class="form-label">🏫 NUS Faculty / School</label>
+          <select id="setup-faculty" class="form-control" required>
+            <option value="CDE">College of Design and Engineering (CDE)</option>
+            <option value="SoC">School of Computing (SoC)</option>
+            <option value="FASS">Faculty of Arts and Social Sciences (FASS)</option>
+            <option value="BIZ">Business School (BIZ)</option>
+            <option value="FoS">Faculty of Science (FoS)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;">
+          <div>
+            <label class="form-label">📅 Academic Year</label>
+            <select id="setup-ay" class="form-control" required>
+              <option value="AY2025/2026">AY 2025/2026</option>
+              <option value="AY2026/2027">AY 2026/2027</option>
+              <option value="AY2027/2028">AY 2027/2028</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">🍂 Semester</label>
+            <select id="setup-sem" class="form-control" required>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Summer Programme">Summer Programme</option>
+              <option value="Winter Programme">Winter Programme</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">✈️ Target Host University</label>
+          <select id="setup-uni" class="form-control" required>
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📅 Target Departure Date</label>
+          <input type="date" id="setup-date" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; margin-top: 10px;">🪄 Initialize Exchange Plan</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="logo-container">
+          <div class="logo-icon">E</div>
+          <div class="logo-text">Exchange Buddy</div>
+        </div>
+        
+        <ul class="nav-menu">
+          <li>
+            <a href="#" class="nav-item active" data-tab="dashboard">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="academic">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Module Mapper
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="visa">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+              Visa Tracker
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="culture">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2.5M10.5 21a9.055 9.055 0 01-1.655-4.9H3.055M14 3.935A9 9 0 0118.065 8H16.01" />
+              </svg>
+              Cultural Immersion
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="chat">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Exchange Buddy AI
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="api-status" class="api-key-badge disconnected">
+          ○ Local Offline Mode
+        </div>
+        <button id="settings-btn" class="settings-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Overview Header -->
+      <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; border-bottom: 1px solid var(--card-border); padding-bottom: 16px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <span id="dash-cohort-display" class="badge badge-info" style="font-size:0.8rem; font-weight:600;">--</span>
+            <span id="dash-cap-display" class="badge badge-warning" style="font-size:0.8rem; font-weight:600;">--</span>
+            <button class="btn btn-secondary btn-sm" id="edit-cohort-btn" style="padding: 2px 8px; font-size: 0.75rem; border:1px solid rgba(255,255,255,0.15)">✏️ Edit Setup</button>
+          </div>
+          <h1 id="dash-host-display" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 6px;">Loading host details...</h1>
+          <p id="dash-countdown" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 500;"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="form-label" style="margin-bottom: 0;">Target University:</span>
+          <select id="host-uni-select" style="width: 280px; padding: 10px 14px;">
+            <!-- Options dynamically added -->
+          </select>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD TAB VIEW -->
+      <section id="dashboard-tab" class="tab-content active">
+        <!-- Stats Widgets -->
+        <div class="stats-header">
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: rgba(6, 182, 212, 0.1); color: var(--accent-cyan);">📚</div>
+            <div class="stat-info">
+              <h4>Credit Mapped</h4>
+              <p id="stat-credits">0 MCs</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">🛂</div>
+            <div class="stat-info">
+              <h4>Visa Progress</h4>
+              <p id="stat-checklist">0/0 Tasks</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: rgba(139, 92, 246, 0.1); color: var(--accent-purple);">🔄</div>
+            <div class="stat-info">
+              <h4>Worksheet Items</h4>
+              <p id="stat-mappings">0 Modules</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🚀 Preparation Progress Overview</h2>
+          <div class="progress-container">
+            <div class="progress-bar-bg">
+              <div id="dash-progress-fill" class="progress-bar-fill"></div>
+            </div>
+            <span id="dash-progress-label" style="font-weight: 600; font-size: 0.95rem; white-space: nowrap;">0% Completed</span>
+          </div>
+          <p class="text-secondary mt-4" style="font-size: 0.9rem;">
+            This progress tracks your pre-departure checklist. Keep completing task milestones in the <strong>Visa Tracker</strong> tab to ensure a stress-free departure.
+          </p>
+        </div>
+
+        <div class="grid-container equal-columns">
+          <div class="card">
+            <h2 class="card-title">📚 Course Mappings Status</h2>
+            <p class="text-secondary mb-4" style="font-size: 0.9rem;">
+              Maintain your active credit worksheets here. You can map major cores or unrestricted electives (UEs) below.
+            </p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size: 0.95rem; font-weight: 500;">Need to check module syllabus similarities?</span>
+              <button class="btn btn-primary btn-sm" onclick="App.switchTab('academic')">Go to Mapper</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">🛂 Next Urgent Visa Action</h2>
+            <p class="text-secondary mb-4" style="font-size: 0.9rem;">
+              Set your target departure date to calculate critical deadline milestones. Ensure your blocked account, DS-160 forms, and biometric visits are done on schedule.
+            </p>
+            <button class="btn btn-secondary btn-sm" onclick="App.switchTab('visa')">Open Visa Tracker</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACADEMIC MAPPER TAB VIEW -->
+      <section id="academic-tab" class="tab-content">
+        <div class="grid-container two-columns">
+          
+          <!-- Mapper main panel -->
+          <div>
+            <div class="card">
+              <h2 class="card-title">🔍 Academic Course Mapping & Similarity Checker</h2>
+              <div id="academic-host-label" style="font-size:0.95rem; font-weight: 600; margin-bottom: 6px;">Host Institution: --</div>
+              <div id="credit-ratio-label" style="font-size:0.85rem; color: var(--text-secondary); margin-bottom: 20px;">Credit Conversion Metric: --</div>
+
+              <!-- Search pre-approved -->
+              <div style="margin-bottom: 20px; border-bottom: 1px solid var(--card-border); padding-bottom: 16px;">
+                <div style="display:flex; gap:12px; align-items:center;">
+                  <button class="btn btn-secondary btn-sm" id="search-preapproved-btn">🔍 Search Pre-Approved List</button>
+                  <span class="helper-text" style="margin-top:0">Skip syllabus comparison by choosing an existing approved record.</span>
+                </div>
+                <div id="preapproved-search-container" style="display: none; margin-top: 14px;">
+                  <label class="form-label">Available mappings for this partner university:</label>
+                  <select id="preapproved-select" class="form-control">
+                    <!-- Loaded dynamically -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Drag and drop available partner university excel -->
+              <div style="margin-bottom: 24px; border-bottom: 1px solid var(--card-border); padding-bottom: 20px;">
+                <label class="form-label">📂 Batch Partner Universities Excel/CSV Uploader:</label>
+                <div id="pu-upload-zone" class="upload-zone">
+                  <div class="upload-icon">📊</div>
+                  <p style="font-size:0.9rem; font-weight:500;">Drag & Drop Available Partner Universities CSV here</p>
+                  <span class="helper-text">Drop the excel/csv file provided by the university a year before application to parse available destinations.</span>
+                  <input type="file" id="pu-file-input" accept=".csv,.txt" style="display:none">
+                </div>
+                <div id="csv-upload-status"></div>
+              </div>
+
+              <!-- Similarity checker form -->
+              <div style="position:relative;">
+                <!-- Scanning Animation Overlay -->
+                <div id="mapper-scanner" class="scanner-overlay">
+                  <div class="scanner-line"></div>
+                  <div style="text-align: center; z-index: 6;">
+                    <div class="scanner-spinner" style="margin: 0 auto 16px;"></div>
+                    <p style="font-weight: 600; color: var(--accent-cyan);">Running Syllabus Similarity Check...</p>
+                    <span class="helper-text">Checking vocabulary frequencies & comparing semantic overlap</span>
+                  </div>
+                </div>
+
+                <div class="grid-container equal-columns">
+                  
+                  <!-- Partner University details -->
+                  <div>
+                    <h3 class="text-purple mb-4" style="font-size: 1rem; font-weight: 600;">Partner Institution Module</h3>
+                    
+                    <div class="form-group">
+                      <label class="form-label">Course Code *</label>
+                      <input type="text" id="partner-code-input" class="form-control" placeholder="e.g. CS61B">
+                    </div>
+                    
+                    <div class="form-group">
+                      <label class="form-label">Course Title *</label>
+                      <input type="text" id="partner-title-input" class="form-control" placeholder="e.g. Data Structures">
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Course Credits *</label>
+                      <input type="number" id="partner-credits-input" class="form-control" placeholder="e.g. 4" step="0.5">
+                      <span id="converted-credits-preview" class="helper-text">Converted NUS MCs: --</span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Syllabus Description / Topics *</label>
+                      <div class="upload-zone" style="padding: 10px; margin-bottom: 10px;">
+                        <span style="font-size: 0.8rem;">📎 Drag syllabus PDF / Text</span>
+                        <input type="file" id="partner-pdf-input" style="display:none;">
+                        <button class="btn btn-secondary btn-sm" style="padding: 2px 6px; font-size: 0.75rem; margin-left: 10px;" onclick="document.getElementById('partner-pdf-input').click()">Browse</button>
+                      </div>
+                      <textarea id="partner-syllabus-input" rows="6" placeholder="Paste partner course syllabus description here..."></textarea>
+                    </div>
+                  </div>
+
+                  <!-- NUS details -->
+                  <div>
+                    <h3 class="text-cyan mb-4" style="font-size: 1rem; font-weight: 600;">NUS Equivalent Module</h3>
+                    
+                    <div class="form-group" style="position:relative;">
+                      <label class="form-label">NUS Module Code or Name *</label>
+                      <div style="display: flex; gap: 8px;">
+                        <input type="text" id="nus-code-input" class="form-control" placeholder="Type code or name e.g. Software Engineering" style="flex-grow: 1;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="fetch-nus-details-btn" style="white-space: nowrap;">🔍 Auto-Fetch</button>
+                      </div>
+                      <div id="nus-suggestions" class="autocomplete-suggestions" style="width: 100%; top: auto;"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                      <label class="form-label">NUS Module Title</label>
+                      <input type="text" id="nus-title-input" class="form-control" placeholder="Module Title" readonly>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">NUS Modular Credits (MCs / CU)</label>
+                      <input type="number" id="nus-credits-input" class="form-control" placeholder="e.g. 4" readonly>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">NUS Syllabus Description</label>
+                      <div class="upload-zone" style="padding: 10px; margin-bottom: 10px;">
+                        <span style="font-size: 0.8rem;">📎 Drag syllabus PDF / Text</span>
+                        <input type="file" id="nus-pdf-input" style="display:none;">
+                        <button class="btn btn-secondary btn-sm" style="padding: 2px 6px; font-size: 0.75rem; margin-left: 10px;" onclick="document.getElementById('nus-pdf-input').click()">Browse</button>
+                      </div>
+                      <textarea id="nus-syllabus-input" rows="6" placeholder="Paste equivalent NUS course description here..."></textarea>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div style="text-align: center; margin-top: 16px;">
+                  <button class="btn btn-primary" id="analyze-similarity-btn" style="width: 100%; padding: 14px;">⚡ Run Syllabus Similarity Analysis</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Similarity Result Box -->
+            <div id="similarity-result-container" class="card" style="display:none; border-color: var(--accent-cyan)">
+              <h2 class="card-title text-cyan">📊 Comparison Results</h2>
+              
+              <div class="grid-container" style="grid-template-columns: 1fr 3fr; gap: 24px; align-items: center;">
+                <div class="similarity-box">
+                  <div class="gauge-container">
+                    <svg class="gauge-svg">
+                      <circle class="gauge-bg" cx="70" cy="70" r="60"></circle>
+                      <circle id="similarity-progress-ring" class="gauge-progress" cx="70" cy="70" r="60"></circle>
+                      <defs>
+                        <linearGradient id="cyan-purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#00f2fe" />
+                          <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div id="similarity-percent-label" class="gauge-text">0%</div>
+                  </div>
+                  <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Similarity Index</span>
+                </div>
+
+                <div>
+                  <div id="sim-score-text" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;">Analysis calculated</div>
+                  <div id="sim-explanation" style="font-size:0.9rem; line-height: 1.5; color: var(--text-secondary);"></div>
+                </div>
+              </div>
+
+              <!-- Mapping configuration -->
+              <div style="margin-top: 24px; border-top: 1px solid var(--card-border); padding-top: 20px; display:flex; justify-content:space-between; align-items:flex-end; gap: 20px;">
+                <div class="form-group" style="margin-bottom:0; flex-grow:1;">
+                  <label class="form-label">Determine Mapping Type:</label>
+                  <select id="mapping-type-select" class="form-control" style="width: 100%;">
+                    <option value="Major Core">Major Core</option>
+                    <option value="Major Elective">Major Elective</option>
+                    <option value="Unrestricted Elective">Unrestricted Elective (UE)</option>
+                    <option value="General Education">General Education (GE)</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" id="save-mapping-btn" style="white-space:nowrap;">📋 Add to Worksheet</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Mapping Worksheet panel -->
+          <div>
+            <div class="card" style="height: 100%;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px; border-bottom: 1px solid var(--card-border); padding-bottom: 10px;">
+                <h2 class="card-title" style="margin-bottom:0; border-bottom:none; padding-bottom:0">📋 Course Mapping Worksheet</h2>
+                <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Export / Print</button>
+              </div>
+              <p class="text-secondary mb-4" style="font-size:0.85rem;">
+                Submit this sheet via the EduRec course mapping workspace once all listings are prepared.
+              </p>
+              
+              <div id="worksheet-cap-warning" style="margin-bottom: 16px;"></div>
+              
+              <div class="worksheet-table-container">
+                <table class="worksheet-table">
+                  <thead>
+                    <tr>
+                      <th>Partner Course</th>
+                      <th>Cr.</th>
+                      <th>NUS Equivalent</th>
+                      <th>MCs</th>
+                      <th>Type</th>
+                      <th>Match</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="worksheet-table-body">
+                    <!-- Added courses -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. VISA APPLICATIONS TAB VIEW -->
+      <section id="visa-tab" class="tab-content">
+        <div class="grid-container two-columns">
+          
+          <div>
+            <div class="card">
+              <h2 class="card-title">🛂 Visa Checklist & Milestones</h2>
+              <div id="visa-type-title" style="font-size: 1.05rem; font-weight:600; margin-bottom: 16px;">Required Visa Category: --</div>
+              
+              <div class="form-group">
+                <label class="form-label">📅 Target Departure Date *</label>
+                <input type="date" id="departure-date-input" class="form-control" style="width: 250px;">
+                <span class="helper-text">Enter when you plan to fly. This generates your timeline checklist deadlines.</span>
+              </div>
+
+              <div class="mb-4">
+                <a id="visa-google-search" class="btn btn-secondary btn-sm" href="#" target="_blank">🌐 Search Official Embassy Portal</a>
+              </div>
+
+              <div id="visa-checklist-container">
+                <!-- Checklist dynamic checkboxes -->
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h2 class="card-title">💡 Visa Application Tips</h2>
+              <ul style="padding-left: 20px; line-height: 1.6; font-size: 0.9rem; color: var(--text-secondary);">
+                <li class="mb-4"><strong>Submit early:</strong> Embassies have significant backlogs during university semesters (July-August for Sem 1, December-January for Sem 2).</li>
+                <li class="mb-4"><strong>Blocked Account requirements:</strong> German study visas require your blocked account validation. It takes 2-4 working days to clear international wire transfers.</li>
+                <li class="mb-4"><strong>Embassy Interviews:</strong> US J-1 Visa interview dates at Napier Road can book out weeks in advance. Start early!</li>
+                <li class="mb-4"><strong>Self-Sufficiency:</strong> Check local requirements thoroughly as immigration rules are strict. Do not purchase non-refundable flight bookings until your visa is issued.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Visual Gantt Chart / Overview of Deadlines -->
+        <div class="card" style="margin-top: 24px;">
+          <h2 class="card-title">📅 Visual Visa Timeline & Gantt Chart</h2>
+          <p class="text-secondary mb-4" style="font-size: 0.85rem;">
+            Horizontal overview of your pre-departure timeline. Secure your visa steps within each phase to ensure cheap travel booking.
+          </p>
+          <div id="visa-gantt-chart" class="gantt-chart-container">
+            <!-- Rendered dynamically in app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CULTURAL IMMERSION VIEW -->
+      <section id="culture-tab" class="tab-content">
+        <div class="card">
+          <h2 id="cultural-country-title" class="card-title">Cultural Immersion</h2>
+          <p class="text-secondary">Explore greetings, dining styles, local taboos, transportation cards, and emergency checklists for your host country.</p>
+          
+          <div class="quick-searches">
+            <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-top:8px;">Search custom guides:</span>
+            <div id="cultural-searches">
+              <!-- Searches dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <div id="cultural-guide-content">
+          <!-- Guide content populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 5. EXCHANGE BUDDY AI CHAT VIEW -->
+      <section id="chat-tab" class="tab-content">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div>
+              <h3 style="font-size: 0.95rem; font-weight: 700;">Exchange Buddy AI Assistant</h3>
+              <p style="font-size: 0.75rem; color: var(--text-secondary);">Empathetic planner & academic mapping assistant</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="clear-chat-btn" style="margin-left: auto; padding: 6px 12px;">🧹 Clear Chat</button>
+          </div>
+          
+          <div id="chat-messages-container" class="chat-messages">
+            <div class="message model">
+              Hello! I am your <strong>Exchange Buddy AI</strong> 🎓. How can I help you plan your departure, manage course mapping worksheets, or organize your visa checklist today?
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-area">
+            <input type="text" id="chat-input" class="form-control" placeholder="Ask about module mapping thresholds, visa steps, local tipping guidelines..." style="flex-grow:1;">
+            <button type="submit" class="btn btn-primary">📤 Send</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Settings Modal (Google AI & OpenAI API key settings) -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size: 1.25rem; font-weight:700;">Exchange Buddy Settings</h2>
+        <button id="modal-close" class="modal-close">&times;</button>
+      </div>
+      <p class="text-secondary mb-4" style="font-size:0.9rem;">
+        Provide your client-side API Keys to unlock real-time agent responses and LLM similarity justifications. Keys are stored securely in your browser's local storage and are never uploaded.
+      </p>
+      
+      <div class="form-group">
+        <label class="form-label">🤖 Select AI Provider</label>
+        <select id="ai-provider-select" class="form-control">
+          <option value="gemini">Google Gemini (Default)</option>
+          <option value="openai">OpenAI GPT</option>
+        </select>
+      </div>
+
+      <div id="gemini-settings-group" class="form-group">
+        <label class="form-label">🔑 Gemini API Key (Google AI Studio)</label>
+        <input type="password" id="api-key-input" class="form-control" placeholder="AIzaSy...">
+        <span class="helper-text">Get a free API key at <a href="https://aistudio.google.com/app/api-keys" target="_blank" class="text-cyan">Google AI Studio</a>.</span>
+      </div>
+
+      <div id="openai-settings-group" class="form-group" style="display: none;">
+        <label class="form-label">🔑 OpenAI API Key</label>
+        <input type="password" id="openai-key-input" class="form-control" placeholder="sk-proj-...">
+        <span class="helper-text">Get an API key at <a href="https://platform.openai.com/api-keys" target="_blank" class="text-cyan">OpenAI Platform</a>.</span>
+      </div>
+
+      <div id="openai-model-group" class="form-group" style="display: none;">
+        <label class="form-label">🏷️ OpenAI Model</label>
+        <select id="openai-model-select" class="form-control">
+          <option value="gpt-4o-mini">gpt-4o-mini (Fast & Cost-Efficient)</option>
+          <option value="gpt-4o">gpt-4o (High Intelligence)</option>
+        </select>
+      </div>
+
+      <div style="text-align: right; margin-top: 24px;">
+        <button id="save-settings" class="btn btn-primary">💾 Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="database.js?v=2"></script>
+  <script src="mapper.js?v=2"></script>
+  <script src="chat.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.App.init();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+Country,Visa Type,Official Timeline (Months),Step Code,Step Task,App Deadline Lead Time (Months)
+USA,USA (J-1 Exchange Visitor Visa),3,v1,Receive Host University Admission Letter & DS-2019 Form,5.0
+USA,USA (J-1 Exchange Visitor Visa),3,v2,Pay SEVIS I-901 Fee ($220 USD) & print receipt,5.0
+USA,USA (J-1 Exchange Visitor Visa),3,v3,Complete DS-160 Online Nonimmigrant Visa Application Form,5.0
+USA,USA (J-1 Exchange Visitor Visa),3,v4,Create profile on US Visa Scheduling Portal & pay MRV Application Fee ($185 USD),3.5
+USA,USA (J-1 Exchange Visitor Visa),3,v5,Schedule Biometric appointment & Embassy Interview appointment in Singapore,3.5
+USA,USA (J-1 Exchange Visitor Visa),3,v6,Gather required physical documents (Passport, DS-2019, Financial Proof, Photo),3.5
+USA,USA (J-1 Exchange Visitor Visa),3,v7,Attend interview at US Embassy Singapore (Napier Road),2.0
+USA,USA (J-1 Exchange Visitor Visa),3,v8,Retrieve passport with J-1 Visa stamp within 3-5 working days,2.0
+UK,UK (Student Visa),3,v1,Receive official Confirmation of Acceptance for Studies (CAS) from Host University,5.0
+UK,UK (Student Visa),3,v2,Prepare financial evidence (bank statements showing funds held for 28 consecutive days),5.0
+UK,UK (Student Visa),3,v3,Fill online UK Student Visa application form,5.0
+UK,UK (Student Visa),3,v4,Pay Immigration Health Surcharge (IHS) fee online,3.5
+UK,UK (Student Visa),3,v5,Pay UK Student Visa Application Fee,3.5
+UK,UK (Student Visa),3,v6,Book biometric appointment at UK Visa Application Centre (VFS Global, Anson Road, Singapore),3.5
+UK,UK (Student Visa),3,v7,Upload scanned copies of required documents to VFS portal,2.0
+UK,UK (Student Visa),3,v8,Attend VFS appointment for biometric scan (fingerprints + photo),2.0
+UK,UK (Student Visa),3,v9,Receive decision email and collect passport with entry vignette,2.0
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v1,Get Certificate of Admission (CoA) and Business Registration Certificate from Korean Uni,5.0
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v2,"Prepare financial proof (Singapore bank statement showing balance >= SGD $15,000 to $20,000 depending on school)",5.0
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v3,Complete Visa Application Form with 1 passport-sized photo (white background),5.0
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v4,Prepare academic certificates / NUS enrollment letters (in English),3.5
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v5,Visit Embassy of the Republic of Korea in Singapore (Belgravia/Newton area) during morning walk-in submission hours,3.5
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v6,Pay Visa Application Fee in cash (approx. SGD $80 - $120 for single entry),3.5
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v7,Track application online on the Korea Visa Portal website,2.0
+South Korea,South Korea (D-2-6 Exchange Student Visa),1.5,v8,Download and print digital Visa Grant Notice once approved (passports are returned on submission or not kept),2.0
+Japan,Japan (College Student Visa),4,v1,Submit Certificate of Eligibility (COE) application documents to Japanese Host University,5.0
+Japan,Japan (College Student Visa),4,v2,Wait for COE to be processed by Immigration Services Agency of Japan (takes 2-3 months),5.0
+Japan,Japan (College Student Visa),4,v3,Receive original physical COE or Electronic COE by post/email from Japan,5.0
+Japan,Japan (College Student Visa),4,v4,Fill up Japan Visa Application Form with glued passport photo,3.5
+Japan,Japan (College Student Visa),4,v5,Book submission appointment at Japan Visa Application Centre (VFS Global Singapore),3.5
+Japan,Japan (College Student Visa),4,v6,Submit passport, COE, application form, and letter of acceptance,3.5
+Japan,Japan (College Student Visa),4,v7,Pay VFS service fee & visa fee,2.0
+Japan,Japan (College Student Visa),4,v8,Collect passport with College Student Visa printed inside (takes ~5 working days),2.0
+Germany,Germany (National Visa / Schengen Study),2.5,v1,Receive Admission Letter (Zulassungsbescheid) from German Host University,5.0
+Germany,Germany (National Visa / Schengen Study),2.5,v2,"Open a Blocked Bank Account (Sperrkonto) via official providers (Fintiba, Expatrio, Coracle)",5.0
+Germany,Germany (National Visa / Schengen Study),2.5,v3,"Transfer required living costs (approx. €934/month, total ~€5,604 for 1 semester) to Blocked Account",5.0
+Germany,Germany (National Visa / Schengen Study),2.5,v4,Obtain Blocked Account Confirmation Letter (Sperrbestätigung),3.5
+Germany,Germany (National Visa / Schengen Study),2.5,v5,Get health insurance certificate valid in Germany (travel health insurance or student public health insurance),3.5
+Germany,Germany (National Visa / Schengen Study),2.5,v6,Book National Visa Appointment online at the German Embassy Singapore website (slots open 12 weeks ahead),3.5
+Germany,Germany (National Visa / Schengen Study),2.5,v7,"Prepare 2 copies of visa application forms, declarations, passport, letters, and biometric photos",2.0
+Germany,Germany (National Visa / Schengen Study),2.5,v8,Attend visa interview at German Embassy Singapore (Raffles Place) and pay fee (€75, payable in SGD),2.0
+Germany,Germany (National Visa / Schengen Study),2.5,v9,Collect passport with Schengen D-Visa label printed inside,2.0
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v1,Receive official Acceptance Letter from NTHU,5.0
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v2,Prepare financial proof & Enrollment Letter from NUS,5.0
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v3,Complete online Taiwan Visa Application Form on BOCA website,5.0
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v4,Gather physical documents (Acceptance letter, photos, passport),3.5
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v5,Book submission appointment at Taipei Representative Office in Singapore (MTower),3.5
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v6,Submit documents in person at Taipei Representative Office,3.5
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v7,Pay Visa Application Fee in cash (approx. SGD $65 - $130),2.0
+Taiwan,Taiwan (Visitor Visa for Exchange Students),2,v8,Collect passport with approved Taiwan Visitor Visa stamp (takes ~3-5 working days),2.0
